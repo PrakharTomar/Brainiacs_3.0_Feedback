@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Brainiacs 3.0 – Feedback Form</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --blue: #1a56a0;
+    --blue-dark: #103b72;
+    --blue-light: #e8f0fb;
+    --accent: #f0a500;
+    --text: #1a1a2e;
+    --text-muted: #5a6375;
+    --border: #d8e0ed;
+    --bg: #f4f7fc;
+    --white: #ffffff;
+    --success: #1a7a4a;
+    --success-bg: #e6f5ee;
+    --radius: 12px;
+    --radius-sm: 8px;
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 2rem 1rem 4rem;
+  }
+
+  .page-wrap {
+    max-width: 660px;
+    margin: 0 auto;
+  }
+
+  /* Header */
+  .form-header {
+    background: linear-gradient(135deg, var(--blue-dark) 0%, var(--blue) 60%, #2a7ae2 100%);
+    border-radius: var(--radius);
+    padding: 2.5rem 2rem;
+    margin-bottom: 1.25rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .form-header::before {
+    content: '';
+    position: absolute;
+    top: -40px; right: -40px;
+    width: 160px; height: 160px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.07);
+  }
+  .form-header::after {
+    content: '';
+    position: absolute;
+    bottom: -30px; left: 40px;
+    width: 100px; height: 100px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.05);
+  }
+  .badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.15);
+    color: rgba(255,255,255,0.9);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 20px;
+    margin-bottom: 1rem;
+    border: 1px solid rgba(255,255,255,0.2);
+  }
+  .form-header h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 28px;
+    font-weight: 400;
+    color: #fff;
+    margin-bottom: 1rem;
+    line-height: 1.2;
+    position: relative;
+  }
+  .form-header p {
+    font-size: 14px;
+    color: rgba(255,255,255,0.82);
+    line-height: 1.7;
+    position: relative;
+  }
+  .time-note {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 1rem;
+    background: rgba(255,255,255,0.12);
+    color: rgba(255,255,255,0.9);
+    font-size: 12px;
+    font-weight: 500;
+    padding: 5px 12px;
+    border-radius: 20px;
+  }
+
+  /* Section cards */
+  .section {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.75rem 1.75rem;
+    margin-bottom: 1.25rem;
+    animation: fadeUp 0.4s ease both;
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .section:nth-child(2) { animation-delay: 0.05s; }
+  .section:nth-child(3) { animation-delay: 0.1s; }
+  .section:nth-child(4) { animation-delay: 0.15s; }
+  .section:nth-child(5) { animation-delay: 0.2s; }
+  .section:nth-child(6) { animation-delay: 0.25s; }
+
+  .section-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--blue);
+    margin-bottom: 1.25rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1.5px solid var(--blue-light);
+  }
+
+  /* Fields */
+  .field { margin-bottom: 1.4rem; }
+  .field:last-child { margin-bottom: 0; }
+
+  label.field-label {
+    display: block;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text);
+    margin-bottom: 0.5rem;
+  }
+  .required { color: #d0342c; margin-left: 2px; }
+
+  input[type="text"],
+  textarea {
+    width: 100%;
+    padding: 11px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    color: var(--text);
+    background: #fafbfd;
+    outline: none;
+    transition: border-color 0.18s, box-shadow 0.18s, background 0.18s;
+    resize: vertical;
+  }
+  input[type="text"]:focus,
+  textarea:focus {
+    border-color: var(--blue);
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(26,86,160,0.1);
+  }
+  textarea { min-height: 110px; line-height: 1.65; }
+
+  /* Rating scale */
+  .rating-hint {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-bottom: 1rem;
+  }
+  .rating-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 0;
+    border-bottom: 1px solid #f0f3f8;
+  }
+  .rating-item:last-child { border-bottom: none; }
+  .rating-q {
+    flex: 1;
+    font-size: 13.5px;
+    color: var(--text);
+    line-height: 1.4;
+  }
+  .scale-btns {
+    display: flex;
+    gap: 5px;
+    flex-shrink: 0;
+  }
+  .scale-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 6px;
+    border: 1.5px solid var(--border);
+    background: #fafbfd;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: all 0.15s;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .scale-btn:hover { border-color: var(--blue); color: var(--blue); background: var(--blue-light); }
+  .scale-btn.selected { background: var(--blue); border-color: var(--blue); color: #fff; }
+  .scale-ends {
+    display: flex;
+    justify-content: flex-end;
+    gap: 5px;
+    margin-top: 6px;
+  }
+  .scale-end-label {
+    font-size: 11px;
+    color: var(--text-muted);
+    width: 32px;
+    text-align: center;
+  }
+
+  /* Radio options */
+  .radio-group { display: flex; flex-direction: column; gap: 8px; margin-top: 6px; }
+  .radio-opt {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: all 0.15s;
+    background: #fafbfd;
+  }
+  .radio-opt:hover { border-color: var(--blue); background: var(--blue-light); }
+  .radio-opt input[type="radio"] { accent-color: var(--blue); width: 16px; height: 16px; flex-shrink: 0; }
+  .radio-opt span { font-size: 14px; color: var(--text); }
+  .radio-opt.checked { border-color: var(--blue); background: var(--blue-light); }
+
+  /* Testimonial note */
+  .testimonial-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 8px;
+  }
+  .chip {
+    font-size: 11px;
+    font-weight: 500;
+    padding: 3px 10px;
+    border-radius: 20px;
+    background: var(--blue-light);
+    color: var(--blue);
+    border: 1px solid #c5d8f5;
+  }
+
+  /* Submit */
+  .submit-wrap { margin-top: 0.5rem; }
+  .submit-btn {
+    width: 100%;
+    padding: 14px;
+    background: var(--blue);
+    color: #fff;
+    border: none;
+    border-radius: var(--radius-sm);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.18s, transform 0.12s;
+    letter-spacing: 0.01em;
+  }
+  .submit-btn:hover { background: var(--blue-dark); }
+  .submit-btn:active { transform: scale(0.98); }
+  .submit-btn:disabled { background: #aab8cc; cursor: not-allowed; }
+
+  /* Spinner */
+  .spinner {
+    display: none;
+    width: 18px; height: 18px;
+    border: 2px solid rgba(255,255,255,0.4);
+    border-top-color: #fff;
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+    margin: 0 auto;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* Success */
+  .success-card {
+    display: none;
+    background: var(--success-bg);
+    border: 1.5px solid #a8d8bc;
+    border-radius: var(--radius);
+    padding: 2rem 1.75rem;
+    text-align: center;
+    margin-top: 1.25rem;
+    animation: fadeUp 0.4s ease both;
+  }
+  .success-icon {
+    width: 52px; height: 52px;
+    background: var(--success);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 1rem;
+    font-size: 22px;
+  }
+  .success-card h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 20px;
+    font-weight: 400;
+    color: var(--success);
+    margin-bottom: 0.5rem;
+  }
+  .success-card p {
+    font-size: 14px;
+    color: #2d6b45;
+    line-height: 1.6;
+  }
+
+  /* Error */
+  .error-msg {
+    display: none;
+    background: #fef0f0;
+    border: 1px solid #f5c0c0;
+    border-radius: var(--radius-sm);
+    padding: 12px 16px;
+    font-size: 13px;
+    color: #a32d2d;
+    margin-top: 10px;
+    text-align: center;
+  }
+
+  @media (max-width: 480px) {
+    .form-header { padding: 1.75rem 1.25rem; }
+    .section { padding: 1.25rem; }
+    .rating-item { flex-direction: column; align-items: flex-start; gap: 8px; }
+    .form-header h1 { font-size: 22px; }
+  }
+</style>
+</head>
+<body>
+<div class="page-wrap">
+
+  <!-- Header -->
+  <div class="form-header">
+    <div class="badge">Brainiacs 3.0</div>
+    <h1>Feedback Form</h1>
+    <p>Thank you for participating in Brainiacs 3.0. We hope you had a great experience. Your feedback will help us improve and make future events even better.</p>
+    <div class="time-note">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      Less than 2 minutes
+    </div>
+  </div>
+
+  <!-- Section 1 -->
+  <div class="section">
+    <div class="section-label">Section 1 — Basic Details</div>
+    <div class="field">
+      <label class="field-label">Team name <span class="required">*</span></label>
+      <input type="text" id="teamName" placeholder="Enter your team name" required />
+    </div>
+    <div class="field">
+      <label class="field-label">College name <span class="required">*</span></label>
+      <input type="text" id="collegeName" placeholder="Enter your college name" required />
+    </div>
+  </div>
+
+  <!-- Section 2 -->
+  <div class="section">
+    <div class="section-label">Section 2 — Event Experience</div>
+    <p class="rating-hint">Rate each aspect from 1 (Poor) to 5 (Excellent)</p>
+
+    <div class="rating-item">
+      <div class="rating-q">Overall experience of the event</div>
+      <div class="scale-btns" data-group="overallExperience">
+        <button class="scale-btn" data-val="1">1</button>
+        <button class="scale-btn" data-val="2">2</button>
+        <button class="scale-btn" data-val="3">3</button>
+        <button class="scale-btn" data-val="4">4</button>
+        <button class="scale-btn" data-val="5">5</button>
+      </div>
+    </div>
+    <div class="rating-item">
+      <div class="rating-q">Quality of case study</div>
+      <div class="scale-btns" data-group="caseStudy">
+        <button class="scale-btn" data-val="1">1</button>
+        <button class="scale-btn" data-val="2">2</button>
+        <button class="scale-btn" data-val="3">3</button>
+        <button class="scale-btn" data-val="4">4</button>
+        <button class="scale-btn" data-val="5">5</button>
+      </div>
+    </div>
+    <div class="rating-item">
+      <div class="rating-q">Organization &amp; management of the event</div>
+      <div class="scale-btns" data-group="organization">
+        <button class="scale-btn" data-val="1">1</button>
+        <button class="scale-btn" data-val="2">2</button>
+        <button class="scale-btn" data-val="3">3</button>
+        <button class="scale-btn" data-val="4">4</button>
+        <button class="scale-btn" data-val="5">5</button>
+      </div>
+    </div>
+    <div class="rating-item">
+      <div class="rating-q">Clarity of instructions provided</div>
+      <div class="scale-btns" data-group="clarity">
+        <button class="scale-btn" data-val="1">1</button>
+        <button class="scale-btn" data-val="2">2</button>
+        <button class="scale-btn" data-val="3">3</button>
+        <button class="scale-btn" data-val="4">4</button>
+        <button class="scale-btn" data-val="5">5</button>
+      </div>
+    </div>
+    <div class="rating-item">
+      <div class="rating-q">Judging &amp; evaluation process</div>
+      <div class="scale-btns" data-group="judging">
+        <button class="scale-btn" data-val="1">1</button>
+        <button class="scale-btn" data-val="2">2</button>
+        <button class="scale-btn" data-val="3">3</button>
+        <button class="scale-btn" data-val="4">4</button>
+        <button class="scale-btn" data-val="5">5</button>
+      </div>
+    </div>
+    <div class="scale-ends">
+      <span class="scale-end-label" style="width:auto;margin-right:auto;font-size:11px;color:#5a6375;">1 = Poor</span>
+      <span class="scale-end-label" style="width:auto;font-size:11px;color:#5a6375;">5 = Excellent</span>
+    </div>
+  </div>
+
+  <!-- Section 3 -->
+  <div class="section">
+    <div class="section-label">Section 3 — Detailed Feedback</div>
+    <div class="field">
+      <label class="field-label">What did you like the most about the event?</label>
+      <textarea id="likedMost" placeholder="Share what stood out for you..."></textarea>
+    </div>
+    <div class="field">
+      <label class="field-label">What improvements would you suggest?</label>
+      <textarea id="improvements" placeholder="Your suggestions help us do better..."></textarea>
+    </div>
+  </div>
+
+  <!-- Section 4 -->
+  <div class="section">
+    <div class="section-label">Section 4 — Future &amp; Engagement</div>
+    <div class="field">
+      <label class="field-label">Would you like to participate in future editions?</label>
+      <div class="radio-group" id="participateGroup">
+        <label class="radio-opt"><input type="radio" name="participate" value="Yes" /><span>Yes</span></label>
+        <label class="radio-opt"><input type="radio" name="participate" value="Maybe" /><span>Maybe</span></label>
+        <label class="radio-opt"><input type="radio" name="participate" value="No" /><span>No</span></label>
+      </div>
+    </div>
+  </div>
+
+  <!-- Section 5 -->
+  <div class="section">
+    <div class="section-label">Section 5 — Testimonial</div>
+    <div class="field">
+      <label class="field-label">Would you like to share a short testimonial about Brainiacs 3.0?</label>
+      <textarea id="testimonial" placeholder="Share your experience in your own words..."></textarea>
+      <div class="testimonial-chips">
+        <span class="chip">Instagram posts</span>
+        <span class="chip">LinkedIn</span>
+        <span class="chip">Promotions</span>
+      </div>
+    </div>
+    <div class="field">
+      <label class="field-label">Can we use your feedback/testimonial for promotional purposes?</label>
+      <div class="radio-group" id="promoGroup">
+        <label class="radio-opt"><input type="radio" name="promo" value="Yes" /><span>Yes</span></label>
+        <label class="radio-opt"><input type="radio" name="promo" value="No" /><span>No</span></label>
+      </div>
+    </div>
+  </div>
+
+  <!-- Submit -->
+  <div class="submit-wrap">
+    <button class="submit-btn" id="submitBtn" onclick="submitForm()">
+      <span id="btnText">Submit feedback</span>
+      <div class="spinner" id="spinner"></div>
+    </button>
+    <div class="error-msg" id="errorMsg">Something went wrong. Please try again.</div>
+  </div>
+
+  <!-- Success -->
+  <div class="success-card" id="successCard">
+    <div class="success-icon">✓</div>
+    <h2>Thank you!</h2>
+    <p>We truly appreciate your time and insights. Your feedback means a lot to us and will help make Brainiacs even better. ✨</p>
+  </div>
+
+</div>
+
+<script>
+  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycby6PABNAEG_afwXGvrnkMtpUGHyLpkIB02YAliqIr8Ir_utX3jInRIYiBUdzYHsjb5U/exec";
+
+  // Rating buttons
+  document.querySelectorAll('.scale-btns').forEach(group => {
+    group.querySelectorAll('.scale-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        group.querySelectorAll('.scale-btn').forEach(b => b.classList.remove('selected'));
+        btn.classList.add('selected');
+      });
+    });
+  });
+
+  // Radio highlight
+  document.querySelectorAll('.radio-opt input[type="radio"]').forEach(radio => {
+    radio.addEventListener('change', () => {
+      const group = radio.closest('.radio-group');
+      group.querySelectorAll('.radio-opt').forEach(opt => opt.classList.remove('checked'));
+      radio.closest('.radio-opt').classList.add('checked');
+    });
+  });
+
+  function getRating(group) {
+    const sel = document.querySelector(`.scale-btns[data-group="${group}"] .scale-btn.selected`);
+    return sel ? sel.dataset.val : '';
+  }
+
+  function getRadio(name) {
+    const sel = document.querySelector(`input[name="${name}"]:checked`);
+    return sel ? sel.value : '';
+  }
+
+  async function submitForm() {
+    const teamName = document.getElementById('teamName').value.trim();
+    const collegeName = document.getElementById('collegeName').value.trim();
+
+    if (!teamName || !collegeName) {
+      alert('Please fill in your Team Name and College Name — they are required.');
+      return;
+    }
+
+    const data = {
+      teamName,
+      collegeName,
+      overallExperience: getRating('overallExperience'),
+      caseStudy: getRating('caseStudy'),
+      organization: getRating('organization'),
+      clarity: getRating('clarity'),
+      judging: getRating('judging'),
+      likedMost: document.getElementById('likedMost').value.trim(),
+      improvements: document.getElementById('improvements').value.trim(),
+      participateAgain: getRadio('participate'),
+      testimonial: document.getElementById('testimonial').value.trim(),
+      promotionalUse: getRadio('promo')
+    };
+
+    const btn = document.getElementById('submitBtn');
+    const btnText = document.getElementById('btnText');
+    const spinner = document.getElementById('spinner');
+    const errorMsg = document.getElementById('errorMsg');
+
+    btn.disabled = true;
+    btnText.style.display = 'none';
+    spinner.style.display = 'block';
+    errorMsg.style.display = 'none';
+
+    try {
+      await fetch(SCRIPT_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data)
+      });
+
+      // no-cors doesn't give us a readable response, assume success
+      document.querySelector('.page-wrap').querySelectorAll('.section, .submit-wrap').forEach(el => el.style.display = 'none');
+      document.getElementById('successCard').style.display = 'block';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+    } catch (err) {
+      btn.disabled = false;
+      btnText.style.display = 'block';
+      spinner.style.display = 'none';
+      errorMsg.style.display = 'block';
+    }
+  }
+</script>
+</body>
+</html>
